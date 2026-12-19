@@ -11,8 +11,5 @@ Route::get('/test', function () {
     ], 200);
 });
 
-Route::get('/products', [ProductApiController::class, 'index'])->name('api.products.index');
-Route::get('/products/{id}', [ProductApiController::class, 'show'])->name('api.products.show');
-
-Route::get('/categories', [CategoryApiController::class, 'index'])->name('api.categories.index');
-Route::get('/categories/{id}', [CategoryApiController::class, 'show'])->name('api.categories.show');
+Route::apiResource('products', ProductApiController::class);
+Route::apiResource('categories', CategoryApiController::class);
